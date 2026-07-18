@@ -1,4 +1,4 @@
-const createOption = (query, crypto = '', checkToken = false) => {
+const createOption = (query, crypto = '') => {
   return {
     crypto: query.crypto || crypto || '',
     cookie: query.cookie || process.env.NETEASE_COOKIE,
@@ -11,9 +11,7 @@ const createOption = (query, crypto = '', checkToken = false) => {
         : ['true', true].includes(query.randomCNIP),
     e_r: query.e_r || undefined,
     domain: query.domain || '',
-    checkToken: query.checkToken || checkToken,
-    headers: query.headers || {},
-    timeout: query.timeout || 0,
+    checkToken: query.checkToken || false,
   }
 }
 module.exports = createOption
